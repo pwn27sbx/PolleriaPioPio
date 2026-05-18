@@ -1,0 +1,680 @@
+---
+import "../styles/global.css";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+const business = {
+  name: "Pollos a la Brasa El Pio Pio",
+  founded: "1968",
+  email: "elpiopio1968@gmail.com",
+  schedule: "Lunes a domingo, 12:00 p. m. a 9:00 p. m.",
+  branches: [
+    {
+      name: "Cercado",
+      address: "Calle Santo Domingo 210, Cercado, Arequipa",
+      phone: "(054) 282930",
+      mobile: "959 565 531",
+      map: "https://maps.google.com/?q=Calle+Santo+Domingo+210+Arequipa",
+    },
+    {
+      name: "Umacollo",
+      address: "Víctor Andrés Belaúnde 617, Umacollo, Arequipa",
+      phone: "(054) 711074",
+      map: "https://maps.google.com/?q=Victor+Andres+Belaunde+617+Arequipa",
+    },
+  ],
+};
+
+const menuCategories = [
+  {
+    title: "Pollo a la brasa",
+    items: [
+      {
+        name: "1/4 de pollo",
+        description: "Servido con papas crocantes y ensalada fresca.",
+        tag: "Favorito",
+        price: "S/ 18.90",
+        image: "https://picsum.photos/seed/cuarto-pollo/320/240",
+      },
+      {
+        name: "1/2 pollo",
+        description:
+          "Ideal para compartir, con guarniciones clásicas de la casa.",
+        tag: "Ideal",
+        price: "S/ 36.90",
+        image: "https://picsum.photos/seed/medio-pollo/320/240",
+      },
+      {
+        name: "Pollo entero",
+        description: "El clásico completo para la mesa familiar.",
+        tag: "Familiar",
+        price: "S/ 68.90",
+        image: "https://picsum.photos/seed/pollo-entero/320/240",
+      },
+    ],
+  },
+  {
+    title: "Parrillas y complementos",
+    items: [
+      {
+        name: "Anticuchos",
+        description:
+          "Porción jugosa y bien sazonada, perfecta para abrir el apetito.",
+        tag: "Top",
+        price: "S/ 22.90",
+        image: "https://picsum.photos/seed/anticuchos/320/240",
+      },
+      {
+        name: "Salchipapas",
+        description:
+          "Papas doradas con salchicha y salsas para disfrutar al momento.",
+        tag: "Clásico",
+        price: "S/ 16.90",
+        image: "https://picsum.photos/seed/salchipapas/320/240",
+      },
+      {
+        name: "Porción de papas",
+        description: "Crujientes por fuera y suaves por dentro.",
+        tag: "Extra",
+        price: "S/ 9.90",
+        image: "https://picsum.photos/seed/papas-fritas/320/240",
+      },
+    ],
+  },
+  {
+    title: "Bebidas",
+    items: [
+      {
+        name: "Gaseosa personal",
+        description: "Acompañamiento ideal para cada pedido.",
+        tag: "Fría",
+        price: "S/ 4.50",
+        image: "https://picsum.photos/seed/gaseosa-personal/320/240",
+      },
+      {
+        name: "Gaseosa familiar",
+        description: "Perfecta para compartir en mesa.",
+        tag: "Familiar",
+        price: "S/ 8.90",
+        image: "https://picsum.photos/seed/gaseosa-familiar/320/240",
+      },
+      {
+        name: "Agua mineral",
+        description: "Opción ligera para acompañar cualquier plato.",
+        tag: "Ligero",
+        price: "S/ 3.50",
+        image: "https://picsum.photos/seed/agua-mineral/320/240",
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="El Pio Pio — Pollería tradicional en Arequipa"
+  description="Landing page moderna para Pollos a la Brasa El Pio Pio, tradición arequipeña desde 1968 con sedes en Cercado y Umacollo."
+>
+  <a
+    href="#contenido"
+    class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-white"
+    >Saltar al contenido</a
+  >
+  <Header />
+
+  <main id="contenido">
+    <section id="inicio" class="relative overflow-hidden bg-grain">
+      <div
+        class="mx-auto grid min-h-[88vh] max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.1fr_.9fr] lg:px-8 lg:py-24"
+      >
+        <div class="reveal">
+          <span
+            class="mb-4 inline-flex rounded-full border border-brand/20 bg-white/70 px-4 py-2 text-xs font-bold uppercase tracking-[0.22em] text-brand shadow-soft"
+            >Tradición arequipeña • pollo a la brasa</span
+          >
+          <h1
+            class="max-w-2xl font-display text-5xl font-bold leading-[0.95] sm:text-6xl lg:text-7xl"
+          >
+            El secreto esta en el fuego.
+          </h1>
+          <p class="mt-6 max-w-xl text-base leading-8 text-muted sm:text-lg">
+            No es solo pollo, es un ritual. Receta secreta de 58 hierbas y
+            especias, asado lentamente con el calor perfecto del carbón de
+            algarrobo.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a
+              href="tel:+5154282930"
+              class="rounded-full bg-ink px-6 py-3 text-sm font-bold text-white transition hover:bg-brand"
+              >Llamar al Cercado</a
+            >
+            <a
+              href="#sedes"
+              class="rounded-full border border-line px-6 py-3 text-sm font-bold transition hover:border-brand hover:text-brand"
+              >Ver sedes</a
+            >
+          </div>
+          <dl class="mt-10 grid max-w-xl grid-cols-2 gap-4 sm:grid-cols-4">
+            <div
+              class="rounded-3xl border border-line bg-white/75 p-4 shadow-soft"
+            >
+              <dt class="text-xs uppercase tracking-[0.18em] text-muted">
+                Desde
+              </dt><dd class="mt-2 text-2xl font-extrabold">
+                {business.founded}
+              </dd>
+            </div>
+            <div
+              class="rounded-3xl border border-line bg-white/75 p-4 shadow-soft"
+            >
+              <dt class="text-xs uppercase tracking-[0.18em] text-muted">
+                Horario
+              </dt><dd class="mt-2 text-lg font-extrabold">12–9 pm</dd>
+            </div>
+            <div
+              class="rounded-3xl border border-line bg-white/75 p-4 shadow-soft"
+            >
+              <dt class="text-xs uppercase tracking-[0.18em] text-muted">
+                Sedes
+              </dt><dd class="mt-2 text-2xl font-extrabold">2</dd>
+            </div>
+            <div
+              class="rounded-3xl border border-line bg-white/75 p-4 shadow-soft"
+            >
+              <dt class="text-xs uppercase tracking-[0.18em] text-muted">
+                Pedidos
+              </dt><dd class="mt-2 text-lg font-extrabold">Directos</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div
+          class="reveal relative lg:max-w-[38rem] xl:max-w-[42rem] lg:justify-self-end"
+        >
+          <div class="reveal relative lg:max-w-[40rem] lg:justify-self-end">
+            <div
+              class="hero-mask rounded-[2rem] border border-white/50 p-4 shadow-glow sm:p-5"
+            >
+              <div
+                class="grid gap-4 sm:grid-cols-[1.02fr_.98fr] sm:grid-rows-[auto_auto_auto]"
+              >
+                <article
+                  class="overflow-hidden rounded-[1.7rem] bg-[#2d180f] text-white shadow-soft sm:row-span-2"
+                >
+                  <img
+                    src="https://picsum.photos/seed/pollo-brasa-aqp/900/900"
+                    alt="Pollo a la brasa servido como especialidad de la casa"
+                    width="900"
+                    height="900"
+                    loading="eager"
+                    class="h-56 w-full object-cover opacity-95 sm:h-[18rem] lg:h-[19rem]"
+                  />
+                  <div class="p-4">
+                    <p
+                      class="text-[11px] uppercase tracking-[0.18em] text-amber-300"
+                    >
+                      Especialidad de la casa
+                    </p>
+                    <h2
+                      class="mt-2 font-display text-2xl leading-tight lg:text-[2rem]"
+                    >
+                      Crosta dorada, aroma intenso y sabor que invita a volver.
+                    </h2>
+                  </div>
+                </article>
+
+                <article
+                  class="rounded-[1.7rem] bg-white p-4 shadow-soft dark-surface"
+                >
+                  <p class="text-xs uppercase tracking-[0.18em] text-brand">
+                    Nuestras sedes
+                  </p>
+                  <h3 class="mt-2 text-2xl font-extrabold">
+                    Cercado y Umacollo
+                  </h3>
+                  <div class="mt-3 space-y-3 text-sm leading-6 text-muted">
+                    <div>
+                      <p class="font-bold text-ink">Cercado</p>
+                      <p>Calle Santo Domingo 210</p>
+                    </div>
+                    <div>
+                      <p class="font-bold text-ink">Umacollo</p>
+                      <p>Víctor Andrés Belaúnde 617</p>
+                    </div>
+                  </div>
+                </article>
+
+                <article
+                  class="rounded-[1.7rem] bg-brand p-4 text-white shadow-glow"
+                >
+                  <p class="text-xs uppercase tracking-[0.18em] text-white/70">
+                    Atención y pedidos
+                  </p>
+                  <h3 class="mt-2 text-2xl font-extrabold">
+                    Abiertos todos los días
+                  </h3>
+                  <p class="mt-3 text-sm leading-6 text-white/85">
+                    Atendemos de 12:00 p. m. a 9:00 p. m. con pedido directo.
+                  </p>
+                  <div class="mt-4 flex flex-wrap gap-2">
+                    <a
+                      href="tel:+5154282930"
+                      class="rounded-full bg-white px-4 py-2 text-sm font-bold text-brand"
+                      >Llamar</a
+                    >
+                    <a
+                      href="#contacto"
+                      class="rounded-full border border-white/25 px-4 py-2 text-sm font-bold text-white"
+                      >Contacto</a
+                    >
+                  </div>
+                </article>
+
+                <article
+                  class="rounded-[1.7rem] border border-line bg-white p-4 shadow-soft dark-surface sm:col-span-2"
+                >
+                  <div
+                    class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+                  >
+                    <p class="text-xs uppercase tracking-[0.18em] text-muted">
+                      Servicio
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                      <span
+                        class="rounded-full bg-[#f8efe5] px-3 py-2 text-xs font-bold text-brand"
+                        >Salón</span
+                      >
+                      <span
+                        class="rounded-full bg-[#f8efe5] px-3 py-2 text-xs font-bold text-brand"
+                        >Recojo</span
+                      >
+                      <span
+                        class="rounded-full bg-[#f8efe5] px-3 py-2 text-xs font-bold text-brand"
+                        >Pedido directo</span
+                      >
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section
+        id="historia"
+        class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8"
+      >
+        <div class="grid gap-10 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
+          <div class="reveal">
+            <p class="text-sm font-bold uppercase tracking-[0.22em] text-brand">
+              Nuestra historia
+            </p>
+            <h2
+              class="mt-3 max-w-2xl font-display text-4xl font-bold leading-[1] sm:text-5xl"
+            >
+              El sabor que reúne a las familias arequipeñas.
+            </h2>
+            <p class="mt-6 max-w-xl text-base leading-8 text-muted">
+              En El Pio Pio mantenemos la tradición del buen pollo a la brasa
+              con una atención cercana, un ambiente familiar y ese sabor que
+              forma parte de la memoria de Arequipa.
+            </p>
+            <p class="mt-4 max-w-xl text-base leading-8 text-muted">
+              Más que una pollería, somos un lugar para compartir, volver y
+              disfrutar los clásicos de siempre con la calidad que nos ha
+              acompañado por generaciones.
+            </p>
+          </div>
+
+          <div class="reveal grid gap-4">
+            <article
+              class="rounded-[2rem] border border-line bg-surface p-7 shadow-soft dark-surface"
+            >
+              <p class="text-xs uppercase tracking-[0.18em] text-muted">
+                Desde
+              </p>
+              <div class="mt-3 flex items-end gap-4">
+                <span
+                  class="font-display text-6xl font-bold leading-none text-brand"
+                  >1968</span
+                >
+                <span class="mb-1 text-sm text-muted"
+                  >Tradición, sabor y atención que permanecen.</span
+                >
+              </div>
+            </article>
+
+            <article class="overflow-hidden rounded-[2rem] shadow-soft">
+              <img
+                src="https://picsum.photos/seed/polleria-ambiente/1200/900"
+                alt="Ambiente cálido de restaurante familiar"
+                width="1200"
+                height="900"
+                loading="lazy"
+                class="h-[320px] w-full object-cover"
+              />
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="sabor"
+        class="border-y border-line/70 bg-white/60 py-20 dark-surface"
+      >
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div
+            class="reveal flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
+          >
+            <div class="max-w-2xl">
+              <p
+                class="text-sm font-bold uppercase tracking-[0.22em] text-brand"
+              >
+                Menú
+              </p>
+              <h2 class="mt-3 font-display text-4xl font-bold sm:text-5xl">
+                Elige tu favorito y haz tu pedido
+              </h2>
+              <p class="mt-4 text-base leading-8 text-muted">
+                Encuentra nuestras opciones más pedidas para disfrutar en salón,
+                recojo o pedido directo.
+              </p>
+              <p class="mt-2 text-sm text-muted">
+                Precios referenciales, sujetos a cambios según sede y promoción.
+              </p>
+            </div>
+            <a
+              href="#contacto"
+              class="rounded-full bg-ink px-6 py-3 text-sm font-bold text-white transition hover:bg-brand"
+            >
+              Pedir ahora
+            </a>
+          </div>
+
+          <div class="mt-10 grid gap-5 xl:grid-cols-3">
+            {
+              menuCategories.map((category) => (
+                <article class="reveal rounded-[1.8rem] border border-line bg-surface p-6 shadow-soft dark-surface">
+                  <div class="flex items-center justify-between gap-3">
+                    <h3 class="text-2xl font-extrabold">{category.title}</h3>
+                    <span class="rounded-full bg-brand/10 px-3 py-2 text-xs font-bold uppercase tracking-[0.16em] text-brand">
+                      Selección
+                    </span>
+                  </div>
+
+                  <div class="mt-6 space-y-4">
+                    {category.items.map((item) => (
+                      <div class="rounded-[1.2rem] border border-line/70 bg-white/80 p-4 shadow-[0_8px_24px_rgba(60,30,10,0.04)]">
+                        <div class="flex gap-4">
+                          <img
+                            src={item.image}
+                            alt={item.name}
+                            width="88"
+                            height="88"
+                            loading="lazy"
+                            class="h-[88px] w-[88px] flex-none rounded-[1rem] object-cover"
+                          />
+
+                          <div class="min-w-0 flex-1">
+                            <h4 class="text-[1.15rem] font-bold leading-snug text-ink">
+                              {item.name}
+                            </h4>
+
+                            <div class="mt-2">
+                              <span class="inline-flex rounded-full bg-[#f8efe5] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-brand">
+                                {item.tag}
+                              </span>
+                            </div>
+
+                            <p class="mt-3 max-w-[28ch] text-sm leading-6 text-muted">
+                              {item.description}
+                            </p>
+
+                            <div class="mt-4 flex items-center justify-between gap-3">
+                              <p class="text-lg font-extrabold text-ink">
+                                {item.price}
+                              </p>
+                              <a
+                                href="#contacto"
+                                class="rounded-full border border-line px-4 py-2 text-sm font-bold text-ink transition hover:border-brand hover:text-brand"
+                              >
+                                Pedir
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section id="sedes" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div
+          class="reveal grid gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:items-center"
+        >
+          <div class="max-w-xl lg:self-center">
+            <p class="text-sm font-bold uppercase tracking-[0.22em] text-brand">
+              Sedes y atención
+            </p>
+            <h2 class="mt-3 font-display text-4xl font-bold sm:text-5xl">
+              Encuentra tu sede y contáctanos al instante
+            </h2>
+            <p class="mt-4 max-w-md text-base leading-8 text-muted">
+              Visítanos en Cercado o Umacollo y disfruta El Pio Pio con atención
+              diaria, contacto directo y ubicaciones fáciles de encontrar.
+            </p>
+          </div>
+
+          <div
+            class="mt-2 grid gap-6 sm:grid-cols-2 lg:mt-0 lg:max-w-[46rem] lg:justify-self-end"
+          >
+            {
+              business.branches.map((branch, index) => (
+                <article
+                  class:list={[
+                    "reveal rounded-[2rem] border p-7 shadow-soft",
+                    index === 0
+                      ? "border-line bg-surface dark-surface"
+                      : "border-line bg-[#2d180f] text-white shadow-glow",
+                  ]}
+                >
+                  <div class="flex items-start justify-between gap-4">
+                    <div>
+                      <h3 class="text-3xl font-extrabold">{branch.name}</h3>
+                    </div>
+                  </div>
+                  <dl class="mt-6 space-y-4 text-sm">
+                    <div>
+                      <>
+                        <dt
+                          class:list={[
+                            "font-bold",
+                            index === 0 ? "text-ink" : "text-white",
+                          ]}
+                        >
+                          Dirección
+                        </dt>
+                        <dd
+                          class:list={[
+                            "mt-1",
+                            index === 0 ? "text-muted" : "text-white/75",
+                          ]}
+                        >
+                          {branch.address}
+                        </dd>
+                      </>
+                    </div>
+                    <div>
+                      <>
+                        <dt
+                          class:list={[
+                            "font-bold",
+                            index === 0 ? "text-ink" : "text-white",
+                          ]}
+                        >
+                          Teléfono
+                        </dt>
+                        <dd
+                          class:list={[
+                            "mt-1",
+                            index === 0 ? "text-muted" : "text-white/75",
+                          ]}
+                        >
+                          {branch.phone}
+                          {branch.mobile ? ` · ${branch.mobile}` : ""}
+                        </dd>
+                      </>
+                    </div>
+                    <div>
+                      <>
+                        <dt
+                          class:list={[
+                            "font-bold",
+                            index === 0 ? "text-ink" : "text-white",
+                          ]}
+                        >
+                          {index === 0 ? "Horario" : "Atencion"}
+                        </dt>
+                        <dd
+                          class:list={[
+                            "mt-1",
+                            index === 0 ? "text-muted" : "text-white/75",
+                          ]}
+                        >
+                          {index === 0
+                            ? business.schedule
+                            : "Lunes a domingo, 12:00 p. m. a 9:00 p. m."}
+                        </dd>
+                      </>
+                    </div>
+                  </dl>
+                  <div class="mt-7 flex flex-wrap gap-3">
+                    <a
+                      href={`tel:${branch.phone.replace(/[^\d]/g, "")}`}
+                      class:list={[
+                        "rounded-full px-5 py-3 text-sm font-bold",
+                        index === 0
+                          ? "bg-ink text-white"
+                          : "bg-accent text-[#2d180f]",
+                      ]}
+                    >
+                      Llamar
+                    </a>
+                    <a
+                      href={branch.map}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class:list={[
+                        "rounded-full px-5 py-3 text-sm font-bold",
+                        index === 0
+                          ? "border border-line"
+                          : "border border-white/20 text-white",
+                      ]}
+                    >
+                      Abrir mapa
+                    </a>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+
+        <section
+          id="contacto"
+          class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8"
+        >
+          <div
+            class="reveal rounded-[2rem] border border-line bg-surface p-8 shadow-soft dark-surface lg:p-10"
+          >
+            <div class="grid gap-8 lg:grid-cols-[1fr_.9fr] lg:items-center">
+              <div>
+                <p
+                  class="text-sm font-bold uppercase tracking-[0.22em] text-brand"
+                >
+                  Contacto principal
+                </p>
+                <h2 class="mt-3 font-display text-4xl font-bold sm:text-5xl">
+                  Haz tu pedido y disfruta El Pio Pio hoy.
+                </h2>
+                <p class="mt-5 max-w-xl text-base leading-8 text-muted">
+                  Estamos listos para atenderte con el sabor y la calidez de
+                  siempre. Contáctanos por teléfono, visítanos en nuestras sedes
+                  o realiza tu pedido directo dentro de nuestro horario de
+                  atención.
+                </p>
+              </div>
+              <div
+                class="grid gap-4 rounded-[1.8rem] bg-[#fff5ea] p-6 dark-surface"
+              >
+                <a
+                  href="tel:+5154282930"
+                  class="rounded-2xl bg-brand px-5 py-4 text-center text-sm font-extrabold text-white shadow-glow"
+                  >Llamar: (054) 282930</a
+                >
+                <a
+                  href="tel:+51959565531"
+                  class="rounded-2xl border border-line px-5 py-4 text-center text-sm font-extrabold"
+                  >Celular: 959 565 531</a
+                >
+                <a
+                  href="mailto:elpiopio1968@gmail.com"
+                  class="rounded-2xl border border-line px-5 py-4 text-center text-sm font-extrabold"
+                  >Correo: {business.email}</a
+                >
+                <p
+                  class="pt-2 text-center text-xs uppercase tracking-[0.18em] text-muted"
+                >
+                  Lun a dom · 12:00 p. m. – 9:00 p. m.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <Footer />
+
+      <script is:inline>
+        (() => {
+          const toggle = document.querySelector("[data-theme-toggle]");
+          const root = document.documentElement;
+          let mode = window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+          root.setAttribute("data-theme", mode);
+          const setIcon = () => {
+            if (!toggle) return;
+            toggle.innerHTML =
+              mode === "dark"
+                ? '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>'
+                : '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+          };
+          setIcon();
+          toggle?.addEventListener("click", () => {
+            mode = mode === "dark" ? "light" : "dark";
+            root.setAttribute("data-theme", mode);
+            setIcon();
+          });
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) entry.target.classList.add("visible");
+              });
+            },
+            { threshold: 0.15 },
+          );
+          document
+            .querySelectorAll(".reveal")
+            .forEach((el) => observer.observe(el));
+        })();
+      </script>
+    </section>
+  </main>
+</BaseLayout>

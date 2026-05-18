@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #f7f1e8;
+  --color-surface: #fffaf5;
+  --color-ink: #24170f;
+  --color-muted: #755f50;
+  --color-line: #e7d7c5;
+  --color-brand: #b2451e;
+  --color-brand-dark: #8e3414;
+  --color-accent: #f4b942;
+  --color-leaf: #4f6b38;
+
+  --font-display: "Fraunces", serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+
+  --shadow-soft: 0 10px 30px rgba(70, 34, 12, 0.08);
+  --shadow-glow: 0 16px 60px rgba(178, 69, 30, 0.18);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 40%, transparent);
+}
+
+[data-theme='dark'] body {
+  background: #17110d;
+  color: #f6eee5;
+}
+
+[data-theme='dark'] .dark-surface {
+  background: rgba(255,255,255,.05) !important;
+  border-color: rgba(255,255,255,.08) !important;
+}
+
+.bg-grain {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(244,185,66,.22), transparent 28%),
+    radial-gradient(circle at 80% 0%, rgba(178,69,30,.18), transparent 22%),
+    linear-gradient(180deg, #fffaf5 0%, #f7f1e8 100%);
+}
+
+.hero-mask {
+  background:
+    radial-gradient(circle at top left, rgba(244,185,66,.32), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(178,69,30,.22), transparent 30%),
+    linear-gradient(135deg, rgba(255,250,245,.95), rgba(247,241,232,.88));
+  backdrop-filter: blur(4px);
+}
+
+.food-card {
+  transition: transform .3s ease;
+}
+
+.food-card:hover {
+  transform: translateY(-4px);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: .7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.focus\:not-sr-only:focus {
+  position: absolute;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
