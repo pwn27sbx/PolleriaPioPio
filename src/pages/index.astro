@@ -57,34 +57,34 @@ const menuCategories = [
       },
     ],
   },
-  {
-    title: "Parrillas y complementos",
-    items: [
-      {
-        name: "Anticuchos",
-        description:
-          "Porción jugosa y bien sazonada, perfecta para abrir el apetito.",
-        tag: "Top",
-        price: "S/ 22.90",
-        image: "https://picsum.photos/seed/anticuchos/320/240",
-      },
-      {
-        name: "Salchipapas",
-        description:
-          "Papas doradas con salchicha y salsas para disfrutar al momento.",
-        tag: "Clásico",
-        price: "S/ 16.90",
-        image: "https://picsum.photos/seed/salchipapas/320/240",
-      },
-      {
-        name: "Porción de papas",
-        description: "Crujientes por fuera y suaves por dentro.",
-        tag: "Extra",
-        price: "S/ 9.90",
-        image: "https://picsum.photos/seed/papas-fritas/320/240",
-      },
-    ],
-  },
+  //   {
+  //     title: "Parrillas y complementos",
+  //     items: [
+  //       {
+  //         name: "Anticuchos",
+  //         description:
+  //           "Porción jugosa y bien sazonada, perfecta para abrir el apetito.",
+  //         tag: "Top",
+  //         price: "S/ 22.90",
+  //         image: "https://picsum.photos/seed/anticuchos/320/240",
+  //       },
+  //       {
+  //         name: "Salchipapas",
+  //         description:
+  //           "Papas doradas con salchicha y salsas para disfrutar al momento.",
+  //         tag: "Clásico",
+  //         price: "S/ 16.90",
+  //         image: "https://picsum.photos/seed/salchipapas/320/240",
+  //       },
+  //       {
+  //         name: "Porción de papas",
+  //         description: "Crujientes por fuera y suaves por dentro.",
+  //         tag: "Extra",
+  //         price: "S/ 9.90",
+  //         image: "https://picsum.photos/seed/papas-fritas/320/240",
+  //       },
+  //     ],
+  //   },
   {
     title: "Bebidas",
     items: [
@@ -109,8 +109,7 @@ const menuCategories = [
         description: "Opción ligera para acompañar cualquier plato.",
         tag: "Ligero",
         price: "S/ 3.50",
-        image:
-          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNNiVqzb4LviBxEWywOA62awvoCYW_8toC8Q&s",
+        image: "https://picsum.photos/seed/agua-mineral/320/240",
       },
     ],
   },
@@ -398,7 +397,7 @@ const menuCategories = [
             </a>
           </div>
 
-          <div class="mt-10 grid gap-5 xl:grid-cols-3">
+          <div class="mt-10 mx-auto grid max-w-5xl gap-5 lg:grid-cols-2">
             {
               menuCategories.map((category) => (
                 <article class="reveal rounded-[1.8rem] border border-line bg-surface p-6 shadow-soft dark-surface">
